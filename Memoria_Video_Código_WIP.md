@@ -33,7 +33,9 @@ Universidad de Buenos Aires | Facultad de Ingeniería
 </div>
 
 # Resumen 
-En el presente trabajo se presenta el desarrollo de un generador de funciones utilizando la placa NUCLEO-F103RB y programación en C de la misma. 
+En el presente trabajo se presenta el desarrollo de un generador de funciones utilizando la placa NUCLEO-F103RB y programación en "C" de la misma, orientado a producir señales de prueba para el análisis del comportamiento de circuitos electrónicos. El sistema propuesto contempla la generación de ondas senoidales, cuadradas y triangulares, con el ajuste de los parámetros: frecuencia, amplitud, duty-cycle y offset.
+
+La arquitectura constituye en un conversor digital-analógico externo (DAC), una pantalla OLED para presentar la información de los parámetros y un módulo Bluetooth HM-10 para el intercambio de comandos con un dispositivo. También de una memoria no volátil en la cuál se almacenaran señales especiales o customizadas por el usuario. 
 
 # Registro de Versiones
 *Historial de revisiones del documento.*
@@ -73,9 +75,18 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 ## Capítulo 1: Introducción general
 
 ### 1.1 Análisis de necesidad y objetivo
+Un generador de funciones es un instrumento que entrega señales eléctricas con formas y características controladas. Es utilizado para estimular circuitos electrónicos y observar su respuesta, su comportamiento ante ciertos estímulos eléctricos.
 
-### 1.2 Prototipo a desarrollar y alcance
+El objetivo de este trabajo fue abordar el diseño de un prototipo de generador de funciones utilizando el microcontrolador de la placa NUCLEO-F103RB. La propuesta contempló tres formas de onda convencionales: senoidal, cuadrada y triangular, y un conjunto de señales especiales como exponenciales periódicas, pulsos, sumas de senoidales, ruido gaussiano y senoidales rectificadas. Los parámetros considerados para la configuración fueron la frecuencia, la amplitud, el duty-cycle en las señales que corresponda y el offset. 
 
+Se planteó la configuración local mediante potenciómetros y pulsadores, acompañada por una interfaz visual y un canal Bluetooth para la configuración remota. 
+
+### 1.2 Alternativas consideradas
+
+
+### 1.3 Alternativa seleccionada y enfoque técnico
+
+### 1.4 Alcance previsto y aspectos por validar
 ---
 
 ## Capítulo 2: Introducción específica
@@ -86,7 +97,6 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 
 ### 2.3 Descripción de módulos y tecnologías utilizadas
 
----
 
 ---
 
