@@ -1,8 +1,7 @@
 <div align="center">
 
-<img width="300" alt="FIUBA" src="" />
+<img width="332" height="116" alt="image" src="https://github.com/user-attachments/assets/4d37edb0-dd1e-4d64-8be6-1043f9219c48" />
 
-*TA134 – Taller de Sistemas Embebidos*
 
 # Memoria del Trabajo Final: Generador de funciones
 
@@ -18,14 +17,35 @@ Generador de funciones
 
 *Docente:* Cruz, Juan Manuel  
 *Tutor:* Lutenberg, Ariel  
-*Fecha:* 1er cuatrimestre 2026  
-*Curso-Grupo:* 1-04
+*Fecha:*
+*Cuatrimestre de cursada: * 2do cuatrimestre 2026  
+*Curso-Grupo:* 1-03
+
+
+Taller de Sistemas Embebidos (TA134)
+
+Universidad de Buenos Aires | Facultad de Ingeniería
 
 *Trabajo realizado en la Ciudad Autónoma de Buenos Aires para la asignatura TA134*
 
 ---
 
 </div>
+
+# Resumen 
+En el presente trabajo se presenta el desarrollo de un generador de funciones utilizando la placa NUCLEO-F103RB y programación en C de la misma. 
+
+# Registro de Versiones
+*Historial de revisiones del documento.*
+
+La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
+
+| Revisión | Cambios realizados | Fecha |
+| :---: | --- | :---: |
+| 1.0 | Entrega N°1 | ??? |
+
+
+<em>Tabla 0.1 — Registro de versiones del documento.</em><br><br>
 
 # Índice General
 
