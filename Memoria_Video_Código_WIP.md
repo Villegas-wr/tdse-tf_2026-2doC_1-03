@@ -168,11 +168,151 @@ Las principales limitaciones técnicas del prototipo se encuentran:
 
 ## Capítulo 2: Introducción específica
 
+En este capítulo se presentan los requisitos funcionales y no funcionales definidos para el trabajo, detallando los ajustes de alcance realizados durante el desarrollo. Asimismo, se describen los casos de uso principales del sistema y los módulos de hardware y tecnologías externas empleados para su implementación.
+
 ### 2.1 Requisitos del sistema
+
+Al inicio del proyecto se estableció un conjunto de requisitos de hardware y software orientados a cumplir con las pautas de la asignatura y con las funcionalidades previstas para el generador de funciones. En la Tabla 2.1 se detallan los requisitos originalmente definidos en la propuesta inicial.
+
+Tabla 2.1: Requisitos iniciales del sistema (versión original).
+
+| Categoría | ID | Descripción del requisito |
+| --- | :---: | --- |
+| Hardware | 1.1 | Entradas analógicas mediante potenciómetros conectados a canales ADC para ajustar frecuencia, amplitud, *duty-cycle* y *offset*. |
+| Hardware | 1.2 | Botones y *dip-switches* para selección de forma de onda, navegación por menú y selección de modo. |
+| Hardware | 1.3 | Módulo Bluetooth HM-10 mediante enlace serie UART inalámbrico para interacción con aplicación móvil externa. |
+| Hardware | 1.4 | Memoria no volátil para almacenamiento permanente de configuraciones (*SET_UP*) mediante EEPROM externa o *Flash* interna. |
+| Hardware | 1.5 | Indicadores locales compuestos por LEDs de estado operativo y *buzzer* para alertas sonoras. |
+| Hardware | 1.6 | Montaje definitivo sobre placa base soldada, sin uso de *protoboard* ni cables *Dupont*. |
+| Hardware | 1.7 | Pantalla OLED con interfaz I²C o SPI para visualización en tiempo real de la forma de onda, parámetros numéricos y menú interactivo. |
+| Software | 2.1 | Arquitectura *bare-metal* sin sistema operativo, basada en un sistema disparado por eventos (*event-triggered system*). |
+| Software | 2.2 | Estructura modular organizada bajo el esquema escrutar, procesar y actuar. |
+| Software | 2.3 | Ejecutor cíclico (*super-loop*) no bloqueante con tiempo por vuelta inferior a 1 ms. |
+| Software | 2.4 | Base de tiempo mediante temporizador *SysTick* de 1 ms con rutinas de interrupción (*callbacks*). |
+| Software | 2.5 | Tareas no bloqueantes implementadas mediante conteo de *ticks*, evitando retardos bloqueantes. |
+| Software | 2.6 | Modelado de comportamientos mediante máquinas de estado finitas diseñadas en *Itemis CREATE* e implementadas en lenguaje C. |
+| Software | 2.7 | Menú interactivo para navegación y configuración de parámetros y modos de uso. |
+| Software | 2.8 | Implementación de los modos de operación *NORMAL*, *SET_UP* y *FALLA*. |
+| Software | 2.9 | Comunicación periférica mediante buses I²C, SPI y UART gestionada por *polling* no bloqueante, interrupciones o DMA. |
+| Software | 2.10 | Gestión de modos de bajo consumo del microcontrolador durante períodos de inactividad. |
+| Software | 2.11 | Síntesis digital de señales convencionales (senoidal, cuadrada y triangular) y especiales mediante tablas de consulta (LUT) y salida por DAC. |
+| Software | 2.12 | Protocolo de comandos Bluetooth con analizador sintáctico (*parser*) no bloqueante de tramas UART. |
+
+Durante la etapa de desarrollo y tras la elaboración del informe de avance, se revisó el estado de implementación de cada funcionalidad (desglosada en la estructura de descomposición del trabajo o WBS). Si bien en esa instancia inicial se había puesto en duda la utilidad práctica del almacenamiento en memoria no volátil externa (requisito 1.4), finalmente se decidió mantener dicho módulo dentro del alcance del trabajo y, en su lugar, acotar las prestaciones de la pantalla OLED (requisito 1.7).
+
+En particular, se resolvió que la pantalla OLED represente únicamente la forma de onda teórica seleccionada por el usuario junto con sus parámetros numéricos configurados, descartando la adquisición y graficación en tiempo real de la señal física efectiva presente a la salida del dispositivo. Esta decisión permitió evitar el consumo adicional de canales de conversión analógico-digital y recursos de procesamiento necesarios para muestrear la salida, priorizando la estabilidad temporal del bucle principal y la integración del almacenamiento externo. En la Tabla 2.2 se presenta la especificación actualizada de requisitos con los ajustes de alcance adoptados para el cierre del trabajo.
+
+Tabla 2.2: Requisitos ajustados del sistema durante el desarrollo.
+
+| Categoría | ID | Descripción del requisito |
+| --- | :---: | --- |
+| Señales | 1.1 | Generación de formas de onda básicas: senoidal, cuadrada y triangular. |
+| Señales | 1.2 | Generación de formas de onda especiales: exponencial periódica, pulsos, sumatoria de senoidales, ruido gaussiano, senoidal rectificada de media onda y de onda completa. |
+| Tratamiento | 2.1 | Configuración y comunicación mediante bus I²C con el DAC externo MCP4725 para la síntesis analógica. |
+| Tratamiento | 2.2 | Acondicionamiento analógico de la señal de salida mediante etapas de filtrado, *offset* y amplificación o atenuación. |
+| Controles | 3.1 | Selección local del tipo de forma de onda y configuración de frecuencia, amplitud, *duty-cycle* y *offset*. |
+| Visualización | 4.1 | Visualización en pantalla OLED de los parámetros configurados y de la representación gráfica de la forma de onda teórica seleccionada (sin adquisición ni graficación de la señal física medida a la salida). |
+| Conectividad | 5.1 | Comunicación inalámbrica mediante módulo Bluetooth para recepción de comandos de configuración y visualización remota de parámetros. |
+| Almacenamiento | 6.1 | Guardado y recuperación de configuraciones y señales especiales en memoria no volátil externa. |
+| Señalización | 7.1 | Indicadores locales mediante LED de estado, *buzzer* de alarma y botón de encendido y apagado. |
+| Arquitectura | 8.1 | Arquitectura *bare-metal* modular (escrutar, procesar y actuar) con *super-loop* de tiempo de ciclo inferior a 1 ms y montaje soldado en placa experimental. |
+
+El grado de cumplimiento final de cada uno de estos requisitos se analiza en detalle en el capítulo 4.
 
 ### 2.2 Casos de uso
 
+A continuación se describen los principales casos de uso del sistema, los cuales contemplan tanto la operación local mediante controles físicos como la interacción a través de la pantalla OLED y el enlace inalámbrico.
+
+#### 2.2.1 Configuración manual y generación de onda
+
+La Tabla 2.3 define el caso de uso correspondiente al ajuste local de la forma de onda y sus parámetros mediante pulsadores y potenciómetros.
+
+Tabla 2.3: Caso de uso de configuración manual y generación de onda.
+
+| Elemento | Definición |
+| --- | --- |
+| Actor | Usuario (operador o estudiante). |
+| Disparador | Pulsación de botón de selección de onda o variación en los potenciómetros analógicos. |
+| Precondiciones | El generador de funciones se encuentra encendido y operando en modo *NORMAL*. |
+| Flujo básico | Filtrado antirrebote (*debounce*) de botón y lectura periódica de canales ADC -> actualización de tipo de onda y parámetros (frecuencia, amplitud, *duty-cycle*, *offset*) -> recálculo de temporización y actualización de muestras enviadas al DAC -> entrega de señal acondicionada en la salida. |
+| Alternativas | Si un parámetro excede los límites operativos soportados, el sistema acota el valor al máximo permitido y emite una alerta sonora breve mediante el *buzzer*. |
+| Postcondiciones | El prototipo genera en tiempo real la señal configurada sin bloquear la ejecución del bucle principal. |
+
+#### 2.2.2 Navegación de menú y visualización en pantalla OLED
+
+La Tabla 2.4 describe el caso de uso asociado a la interfaz gráfica local y la navegación de opciones de configuración.
+
+Tabla 2.4: Caso de uso de navegación de menú y visualización en pantalla OLED.
+
+| Elemento | Definición |
+| --- | --- |
+| Actor | Usuario. |
+| Disparador | Pulsación prolongada o combinación de botones para ingresar al modo *SET_UP*. |
+| Precondiciones | Pantalla OLED inicializada correctamente mediante bus I²C o SPI y sistema activo. |
+| Flujo básico | Despliegue de menú interactivo (tipo de onda, frecuencia, amplitud, *duty-cycle*, *offset* y guardado) -> navegación mediante botones -> refresco no bloqueante de la pantalla dibujando la vista previa de la forma de onda teórica seleccionada y los valores numéricos -> confirmación y retorno a modo *NORMAL*. |
+| Alternativas | Si ocurre un error de comunicación con el controlador de la pantalla, el sistema continúa operando mediante controles locales y señaliza la anomalía en el LED de estado. |
+| Postcondiciones | La pantalla OLED exhibe de manera actualizada los parámetros configurados y el perfil gráfico teórico de la señal seleccionada. |
+
+#### 2.2.3 Control remoto y telemetría vía Bluetooth
+
+La Tabla 2.5 detalla el caso de uso correspondiente a la configuración remota y supervisión desde un dispositivo externo mediante Bluetooth.
+
+Tabla 2.5: Caso de uso de control remoto y telemetría vía Bluetooth.
+
+| Elemento | Definición |
+| --- | --- |
+| Actor | Usuario a través de dispositivo móvil o aplicación externa. |
+| Disparador | Recepción de una trama de comando por la interfaz UART conectada al módulo Bluetooth. |
+| Precondiciones | Módulo Bluetooth emparejado con el dispositivo externo y enlace serie operativo. |
+| Flujo básico | Recepción de caracteres en *buffer* mediante interrupciones o DMA -> validación de sintaxis mediante *parser* no bloqueante -> actualización de parámetros de generación -> envío de trama de confirmación (*ACK*) y actualización de la pantalla OLED. |
+| Alternativas | Si la trama recibida presenta errores de formato o parámetros fuera de rango, el sistema descarta el comando, mantiene la configuración previa y responde con una trama de error. |
+| Postcondiciones | La señal de salida y la interfaz visual reflejan los nuevos parámetros establecidos de forma remota. |
+
+#### 2.2.4 Almacenamiento y recuperación de configuración
+
+La Tabla 2.6 resume el caso de uso previsto para la persistencia de configuraciones entre ciclos de encendido.
+
+Tabla 2.6: Caso de uso de almacenamiento y recuperación de configuración.
+
+| Elemento | Definición |
+| --- | --- |
+| Actor | Usuario / Sistema. |
+| Disparador | Selección manual de guardado en el menú o transcurso de un tiempo de inactividad tras un ajuste en modo *SET_UP*. |
+| Precondiciones | Existencia de parámetros válidos configurados en el sistema. |
+| Flujo básico | Empaquetado de la estructura de configuración en un arreglo de bytes -> escritura no bloqueante en memoria no volátil externa -> confirmación sonora mediante *buzzer* y mensaje en pantalla -> lectura y restauración automática al reiniciar el equipo. |
+| Alternativas | En caso de fallar la lectura o verificación de integridad en el arranque, el sistema inicializa con valores por defecto seguros. |
+| Postcondiciones | El último perfil configurado queda disponible tras un corte de alimentación. |
+
 ### 2.3 Descripción de módulos y tecnologías utilizadas
+
+En esta sección se describen los componentes de hardware externos, protocolos y plataformas empleadas en el trabajo que no fueron diseñados desde cero, pero cuya selección condicionó la arquitectura del sistema.
+
+#### 2.3.1 Placa de desarrollo NUCLEO-F103RB
+
+Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [4], equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [6]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
+
+#### 2.3.2 Conversor digital-analógico externo (DAC)
+
+Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [7], comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
+
+La selección del integrado MCP4725 frente a otras alternativas de conversión se fundamentó en los siguientes criterios técnicos:
+
+* Resolución de 12 bits, que proporciona 4096 niveles discretos de cuantización y ofrece una granularidad adecuada para reconstruir tanto formas de onda convencionales como señales especiales con baja distorsión escalonada.
+* Interfaz I²C de dos hilos (SDA y SCL), que reduce la cantidad de pines utilizados respecto a un bus SPI, simplifica el conexionado en la placa experimental y soporta los modos *Fast* (400 kHz) y *High-Speed* (3,4 MHz) para alcanzar tasas de actualización acordes al rango de frecuencias del prototipo.
+* Compatibilidad eléctrica directa con la placa NUCLEO-F103RB, dado que admite una tensión de alimentación de 2,7 V a 5,5 V y opera con niveles lógicos de 3,3 V sin requerir etapas adicionales de adaptación de nivel.
+* Disponibilidad comercial en módulos compactos con salida de tensión *rail-to-rail* y memoria EEPROM integrada, lo que facilitó tanto su montaje soldado como la fijación de un valor inicial conocido tras el encendido.
+
+#### 2.3.3 Pantalla gráfica OLED
+
+Para la interfaz visual local se empleó un módulo de pantalla OLED monocromática basada en el controlador SSD1306, conectada al microcontrolador mediante bus I²C o SPI. Esta tecnología fue seleccionada frente a los visualizadores alfanuméricos LCD tradicionales debido a su capacidad de direccionamiento a nivel de píxel, lo que permitió trazar gráficamente el perfil teórico de la forma de onda seleccionada junto con sus parámetros numéricos y menús de navegación, manteniendo un bajo consumo energético y una alta relación de contraste.
+
+#### 2.3.4 Módulo Bluetooth HM-10
+
+La conectividad inalámbrica se implementó mediante el módulo transceptor HM-10, basado en el estándar *Bluetooth Low Energy* (BLE 4.0). El módulo opera como un puente serie transparente conectado a uno de los periféricos USART del microcontrolador a través de las líneas TX y RX, permitiendo el intercambio bidireccional de tramas de control y telemetría con una aplicación externa sin requerir la implementación de pilas de protocolo complejas dentro del microcontrolador.
+
+#### 2.3.5 Entorno de desarrollo y herramientas de modelado
+
+El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utilizando las bibliotecas HAL (*Hardware Abstraction Layer*) para la inicialización de periféricos y el acceso a registros. Para el diseño formal y la verificación lógica de las máquinas de estado finitas del sistema se empleó la herramienta *Itemis CREATE* (anteriormente *YAKINDU Statechart Tools*), a partir de la cual se estructuraron los estados, eventos y transiciones implementados en el código fuente.
 
 
 ---
