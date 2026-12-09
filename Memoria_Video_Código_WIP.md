@@ -312,7 +312,7 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
 
 #### 2.3.5 Entorno de desarrollo y herramientas de modelado
 
-El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utilizando las bibliotecas HAL (*Hardware Abstraction Layer*) para la inicialización de periféricos y el acceso a registros. Para el diseño formal y la verificación lógica de las máquinas de estado finitas del sistema se empleó la herramienta *Itemis CREATE* (anteriormente *YAKINDU Statechart Tools*), a partir de la cual se estructuraron los estados, eventos y transiciones implementados en el código fuente.
+El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utilizando las bibliotecas HAL (*Hardware Abstraction Layer*) para la inicialización de periféricos y el acceso a registros. Para el diseño formal y la verificación lógica de las máquinas de estado finitas del sistema se empleó la herramienta *Itemis CREATE*, a partir de la cual se estructuraron los estados, eventos y transiciones implementados en el código fuente.
 
 
 ---
