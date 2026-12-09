@@ -47,6 +47,7 @@
 #include "task_actuator_interface.h"
 #include "task_system_attribute.h"
 #include "task_system_interface.h"
+#include "task_dac.h"
 
 /********************** macros and definitions *******************************/
 #define DEL_SYS_MIN			0ul
@@ -159,6 +160,7 @@ void task_system_normal_statechart(void)
 			{
 				p_task_system_dta->flag = false;
 				put_event_task_actuator(EV_LED_ACTIVE, ID_LED_A);
+				task_dac_set_enabled(true);
 				p_task_system_dta->state = ST_SYS_ACTIVE;
 			}
 
@@ -170,6 +172,7 @@ void task_system_normal_statechart(void)
 			{
 				p_task_system_dta->flag = false;
 				put_event_task_actuator(EV_LED_IDLE, ID_LED_A);
+				task_dac_set_enabled(false);
 				p_task_system_dta->state = ST_SYS_IDLE;
 			}
 
