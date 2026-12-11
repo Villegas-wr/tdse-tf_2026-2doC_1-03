@@ -93,7 +93,7 @@ La Figura 1.1 presenta un ejemplo de generador de funciones comercial, en el cua
 
 <img width="1200" height="579" alt="image" src="https://github.com/user-attachments/assets/13ffdc88-b59d-438a-ba2e-cabbacfef748" />
 
-Figura 1.1: Generador de funciones arbitrarias Rigol DG1022Z de la serie DG1000Z del fabricante SiFi de Rigol.
+<em>Figura 1.1: Generador de funciones arbitrarias Rigol DG1022Z de la serie DG1000Z del fabricante SiFi de Rigol.</em><br><br>
 
 #### 1.2.1 Principio de funcionamiento
 En los generadores digitales es habitual utilizar síntesis digital directa (DDS, Direct Digital Synthesis). Esta técnica permite obtener señales periódicas mediante una representación digital de la forma de onda y una referencia temporal controlada. Los valores digitales resultantes son posteriormente convertidos en una señal analógica mediante un conversor digital-analógico (DAC, Digital-to-Analog Converter) [1].
@@ -104,7 +104,7 @@ El principio general de funcionamiento de un generador digital se representa en 
 
 <img width="882" height="553" alt="image" src="https://github.com/user-attachments/assets/765d2091-c9d3-4310-a3ce-7bc914992c3f" />
 
-Figura 1.2: Principio de funcionamiento de un generador digital de señales.
+<em>Figura 1.2: Principio de funcionamiento de un generador digital de señales.</em><br><br>
 
 #### 1.2.2 Configuración de las señales
 Los generadores comerciales permiten modificar las características de las señales en un panel para el usuario. Siendo los principales parámetros configurables son:
@@ -125,8 +125,6 @@ En un generador digital, lo más importante en la resolución es el DAC, el cuá
 
 $$ L=2N $$
 
-$$ U = \sum_{i=1}^{n} \frac{C_i}{T_i} $$
-
 Con una mayor resolución se puede  representar variaciones de tensión más pequeñas dentro de un mismo rango de salida [1].
 
 Otro parámetro importante es el ancho de banda, que se encarga de limitar las frecuencias que el instrumento puede entregar sin una atenuación significativa y afecta especialmente la reproducción de señales cuadradas y pulsos, debido a su contenido armónico [1].
@@ -136,32 +134,20 @@ Asimismo, debe considerarse la impedancia de salida del instrumento y la carga c
 Finalmente, algunos generadores incorporan la capacidad de producir formas de onda definidas por el usuario, que permiten almacenar y reproducir señales personalizadas.
 
 
-### 1.3 Justificación de enfoque técnico
-Para el desarrollo del generador de funciones se utilizó la placa STM32 NUCLEO-F103RB, basada en un microcontrolador ARM Cortex-M3.
-La plataforma dispone de conversores analógico-digitales (ADC), temporizadores, entradas y salidas digitales (GPIO) e interfaces de comunicación, tales como SPI, I²C y UART. Estos recursos permiten implementar una arquitectura de control centralizada, con tareas diferenciadas para el procesamiento de entradas, la generación de señales y la interacción con el usuario.
-
-Dado que el microcontrolador no incorpora un conversor digital-analógico de propósito general, se contempló la utilización de un DAC externo para convertir las muestras digitales en niveles de tensión. La comunicación mediante SPI constituye una alternativa para transmitir las muestras requeridas por la generación de las formas de onda.
-
-Para la configuración local se propuso utilizar potenciómetros conectados a las entradas ADC, complementados con pulsadores para la selección de modos y funciones. Asimismo, se seleccionó una pantalla OLED por su capacidad de representar gráficamente las señales y mostrar sus parámetros característicos.
-
-La incorporación del módulo Bluetooth HM-10 permite disponer de una interfaz de comunicación con dispositivos externos para el envío de comandos y la modificación remota de parámetros.
-
-Por otra parte, se contempló el uso de memoria no volátil para almacenar formas de onda personalizadas, permitiendo su recuperación y posterior reproducción sin necesidad de definirlas nuevamente.
-
-Finalmente, el firmware se organizó conceptualmente mediante una arquitectura modular orientada a eventos y máquinas de estados, con el propósito de separar las responsabilidades de los distintos subsistemas y facilitar su desarrollo, integración y verificación.
-
-### 1.4 Limitaciones
+### 1.3 Alcance y limitaciones
 Las principales limitaciones técnicas del prototipo se encuentran:
 
-- Rango de frecuencias: condicionado por la velocidad de actualización del DAC, la cantidad de muestras utilizadas por período y la capacidad de procesamiento del sistema.
+- Rango de frecuencias: [A Completar: según el DAC definitivo y canal de comunicación que implemente]
 
-- Resolución y precisión: determinadas por las características del DAC, la referencia de tensión y los errores introducidos durante la conversión y el acondicionamiento analógico.
+- Resolución y precisión: [A Completar: según el DAC definitivo y canal de comunicación que implemente]
 
-- Amplitud y offset: limitados por los rangos de tensión y las características eléctricas de la etapa de salida.
+- Amplitud y Offset: [A Completar: según la alimentación del DAC definitivo (sin operacional)]
+  
+- Capacidad de carga: [A Completar: según el DAC definitivo]
 
-- Capacidad de carga: dependiente de la corriente disponible y de la impedancia de salida del circuito implementado.
+- Visualización: [A Completar: según el OLED definitivo]
 
-- Visualización: condicionada por la resolución de la pantalla y, en caso de implementarse la adquisición de salida, por la frecuencia de muestreo y las características del ADC.
+- Almacenamiento: [A Completar: según Memoria definitiva]
 
 ---
 
@@ -173,7 +159,6 @@ En este capítulo se presentan los requisitos funcionales y no funcionales defin
 
 Al inicio del proyecto se estableció un conjunto de requisitos de hardware y software orientados a cumplir con las pautas de la asignatura y con las funcionalidades previstas para el generador de funciones. En la Tabla 2.1 se detallan los requisitos originalmente definidos en la propuesta inicial.
 
-Tabla 2.1: Requisitos iniciales del sistema (versión original).
 
 | Categoría | ID | Descripción del requisito |
 | --- | :---: | --- |
@@ -197,11 +182,13 @@ Tabla 2.1: Requisitos iniciales del sistema (versión original).
 | Software | 2.11 | Síntesis digital de señales convencionales (senoidal, cuadrada y triangular) y especiales mediante tablas de consulta (LUT) y salida por DAC. |
 | Software | 2.12 | Protocolo de comandos Bluetooth con analizador sintáctico (*parser*) no bloqueante de tramas UART. |
 
+<em>Tabla 2.1: Requisitos iniciales del sistema (versión original).</em><br><br>
+
+
 Durante la etapa de desarrollo y tras la elaboración del informe de avance, se revisó el estado de implementación de cada funcionalidad (desglosada en la estructura de descomposición del trabajo o WBS). Si bien en esa instancia inicial se había puesto en duda la utilidad práctica del almacenamiento en memoria no volátil externa (requisito 1.4), finalmente se decidió mantener dicho módulo dentro del alcance del trabajo y, en su lugar, acotar las prestaciones de la pantalla OLED (requisito 1.7).
 
 En particular, se resolvió que la pantalla OLED represente únicamente la forma de onda teórica seleccionada por el usuario junto con sus parámetros numéricos configurados, descartando la adquisición y graficación en tiempo real de la señal física efectiva presente a la salida del dispositivo. Esta decisión permitió evitar el consumo adicional de canales de conversión analógico-digital y recursos de procesamiento necesarios para muestrear la salida, priorizando la estabilidad temporal del bucle principal y la integración del almacenamiento externo. En la Tabla 2.2 se presenta la especificación actualizada de requisitos con los ajustes de alcance adoptados para el cierre del trabajo.
 
-Tabla 2.2: Requisitos ajustados del sistema durante el desarrollo.
 
 | Categoría | ID | Descripción del requisito |
 | --- | :---: | --- |
@@ -216,6 +203,8 @@ Tabla 2.2: Requisitos ajustados del sistema durante el desarrollo.
 | Señalización | 7.1 | Indicadores locales mediante LED de estado, *buzzer* de alarma y botón de encendido y apagado. |
 | Arquitectura | 8.1 | Arquitectura *bare-metal* modular (escrutar, procesar y actuar) con *super-loop* de tiempo de ciclo inferior a 1 ms y montaje soldado en placa experimental. |
 
+<em>Tabla 2.2: Requisitos ajustados del sistema durante el desarrollo.</em><br><br>
+
 El grado de cumplimiento final de cada uno de estos requisitos se analiza en detalle en el capítulo 4.
 
 ### 2.2 Casos de uso
@@ -226,7 +215,6 @@ A continuación se describen los principales casos de uso del sistema, los cuale
 
 La Tabla 2.3 define el caso de uso correspondiente al ajuste local de la forma de onda y sus parámetros mediante pulsadores y potenciómetros.
 
-Tabla 2.3: Caso de uso de configuración manual y generación de onda.
 
 | Elemento | Definición |
 | --- | --- |
@@ -237,11 +225,13 @@ Tabla 2.3: Caso de uso de configuración manual y generación de onda.
 | Alternativas | Si un parámetro excede los límites operativos soportados, el sistema acota el valor al máximo permitido y emite una alerta sonora breve mediante el *buzzer*. |
 | Postcondiciones | El prototipo genera en tiempo real la señal configurada sin bloquear la ejecución del bucle principal. |
 
+<em>Tabla 2.3: Caso de uso de configuración manual y generación de onda.</em><br><br>
+
+
 #### 2.2.2 Navegación de menú y visualización en pantalla OLED
 
 La Tabla 2.4 describe el caso de uso asociado a la interfaz gráfica local y la navegación de opciones de configuración.
 
-Tabla 2.4: Caso de uso de navegación de menú y visualización en pantalla OLED.
 
 | Elemento | Definición |
 | --- | --- |
@@ -252,11 +242,13 @@ Tabla 2.4: Caso de uso de navegación de menú y visualización en pantalla OLED
 | Alternativas | Si ocurre un error de comunicación con el controlador de la pantalla, el sistema continúa operando mediante controles locales y señaliza la anomalía en el LED de estado. |
 | Postcondiciones | La pantalla OLED exhibe de manera actualizada los parámetros configurados y el perfil gráfico teórico de la señal seleccionada. |
 
+<em>Tabla 2.4: Caso de uso de navegación de menú y visualización en pantalla OLED.</em><br><br>
+
+
 #### 2.2.3 Control remoto y telemetría vía Bluetooth
 
 La Tabla 2.5 detalla el caso de uso correspondiente a la configuración remota y supervisión desde un dispositivo externo mediante Bluetooth.
 
-Tabla 2.5: Caso de uso de control remoto y telemetría vía Bluetooth.
 
 | Elemento | Definición |
 | --- | --- |
@@ -267,11 +259,13 @@ Tabla 2.5: Caso de uso de control remoto y telemetría vía Bluetooth.
 | Alternativas | Si la trama recibida presenta errores de formato o parámetros fuera de rango, el sistema descarta el comando, mantiene la configuración previa y responde con una trama de error. |
 | Postcondiciones | La señal de salida y la interfaz visual reflejan los nuevos parámetros establecidos de forma remota. |
 
+<em>Tabla 2.5: Caso de uso de control remoto y telemetría vía Bluetooth.</em><br><br>
+
+
 #### 2.2.4 Almacenamiento y recuperación de configuración
 
 La Tabla 2.6 resume el caso de uso previsto para la persistencia de configuraciones entre ciclos de encendido.
 
-Tabla 2.6: Caso de uso de almacenamiento y recuperación de configuración.
 
 | Elemento | Definición |
 | --- | --- |
@@ -281,6 +275,9 @@ Tabla 2.6: Caso de uso de almacenamiento y recuperación de configuración.
 | Flujo básico | Empaquetado de la estructura de configuración en un arreglo de bytes -> escritura no bloqueante en memoria no volátil externa -> confirmación sonora mediante *buzzer* y mensaje en pantalla -> lectura y restauración automática al reiniciar el equipo. |
 | Alternativas | En caso de fallar la lectura o verificación de integridad en el arranque, el sistema inicializa con valores por defecto seguros. |
 | Postcondiciones | El último perfil configurado queda disponible tras un corte de alimentación. |
+
+<em>Tabla 2.6: Caso de uso de almacenamiento y recuperación de configuración.</em><br><br>
+
 
 ### 2.3 Descripción de módulos y tecnologías utilizadas
 
@@ -320,21 +317,33 @@ El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utili
 
 ### 3.1 Arquitectura de Hardware
 
-### 3.2 Diseño de Firmware (Máquinas de Estado)
+#### 3.1.1 Hardware obligatorio y adicional
 
-### 3.3 Esquema Eléctrico y Vistas de Cableado
+### 3.2 Diseño de Firmware (Máquinas de estado)
 
-### 3.4 Aplicación Web
+#### 3.2.1 Programación obligatoria y adicional
+
+### 3.3 Esquema eléctrico y vistas de cableado
+A continuación se presenta el conexionado final de los componentes.
+
+Esquema Eléctrico: [ A COMPLETAR: Pegar captura del esquema eléctrico]
+
+Vista de Cableado (Prototipo Físico): [COMPLETAR: Pegar foto del conexionado final de la placa acá]
+
+### 3.4 Aplicación web
 
 ---
 
 ## Capítulo 4: Ensayos y resultados
 
-### 4.1 Pruebas funcionales de hardware
+### 4.1 Pruebas funcionales de Hardware
 
-### 4.2 Pruebas funcionales de firmware
+### 4.2 Pruebas funcionales de Firmware
 
 ### 4.3 Pruebas de integración
+En esta sección se detalla la prueba de integración final, validando el correcto funcionamiento en conjunto de todos los módulos del firmware y periféricos del hardware según los casos de uso definidos (Riego completo, Riego parcial, y Modo de configuración).
+
+Link al Video: [A COMPLETAR: enlace al video de demostración acá]
 
 ### 4.4 Medición y análisis de consumo
 
@@ -345,23 +354,24 @@ El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utili
 ---
 
 ## Capítulo 5: Conclusiones
-
+### 5.1 Resultados obtenidos
+### 5.2 Próximos pasos 
 ---
 
 ## Capítulo 6: Uso de herramientas de inteligencia artificial
+[A Completar: explicar el uso de la IA en el proyecto]
 
 ---
 ## Capítulo 7: Bibliografía y referencias 
 
 Referencias de generador de funciones comerciales:
-[1] Generar una señal: Tipos de generadores de funciones, consideraciones de DAC y otra terminología común `https://www.ni.com/es/shop/electronic-test-instrumentation/waveform-generators/generating-signals-function-generators.html?srsltid=AY6E961EaaeqzmSMrqbp33DcDCO3B76ryUTdrFVgJIsvkGOME_t6H-l0`
-[2] Generador de Funciones Explicado: Cómo Funciona, Formas de Onda, Usos y Cómo Elegir `https://www.ic-components.es/blog/Function-Generator-Explained-How-It-Works,Waveforms,Uses,and-How-to-Choose.jsp`
-[3]
+[1] "Generar una señal: Tipos de generadores de funciones, consideraciones de DAC y otra terminología común" `https://www.ni.com/es/shop/electronic-test-instrumentation/waveform-generators/generating-signals-function-generators.html?srsltid=AY6E961EaaeqzmSMrqbp33DcDCO3B76ryUTdrFVgJIsvkGOME_t6H-l0`
+[2] "Generador de Funciones Explicado: Cómo Funciona, Formas de Onda, Usos y Cómo Elegir" `https://www.ic-components.es/blog/Function-Generator-Explained-How-It-Works,Waveforms,Uses,and-How-to-Choose.jsp`
 
 Referencias de microcontrolador y componentes:
-[4] STMicroelectronics, *UM1724 - STM32 Nucleo-64 boards user manual*.  
-[5] STMicroelectronics, *MB1136 - Electrical Schematic - STM32 Nucleo-64 boards*.  
-[6] STMicroelectronics, *STM32F103RB Datasheet*
+[3] STMicroelectronics, *UM1724 - STM32 Nucleo-64 boards user manual*.  
+[4] STMicroelectronics, *MB1136 - Electrical Schematic - STM32 Nucleo-64 boards*.  
+[5] STMicroelectronics, *STM32F103RB Datasheet*
 
 Referencias internas del repositorio:
 - `README.md`
@@ -370,5 +380,3 @@ Referencias internas del repositorio:
 ---
 
 **Fin de la Memoria Técnica**  
-Autores: Pollero, Johann Leandro;  Rivalora Giovannini, Ignacio Martin; Villegas, Wanda Rocio 
-Fecha de edición: ???
