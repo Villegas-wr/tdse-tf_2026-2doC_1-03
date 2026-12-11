@@ -405,7 +405,14 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
 </p>
 
 #### 2.3.5. Amplificador operacional LM324N
+Como etapa final de acondicionamiento y salida analógica se utilizó el circuito integrado LM324N de *Texas Instruments* [6], que integra cuatro amplificadores operacionales independientes de bajo consumo en un mismo encapsulado. Este componente recibe la señal acondicionada por el potenciómetro digital MCP4018 para adaptar impedancias y regular la amplitud entregada al circuito bajo ensayo.
 
+Su selección frente a otras alternativas analógicas se fundamentó en los siguientes criterios:
+
+* Desacoplamiento y protección del microcontrolador y del DAC, gracias a su elevada impedancia de entrada y baja impedancia de salida con protección interna contra cortocircuitos, evitando que la conexión de cargas externas demande corriente excesiva o dañe los circuitos integrados de control.
+* Regulación directa de amplitud y acondicionamiento de señal, permitiendo implementar etapas seguidoras de tensión (*buffer*) y amplificadoras cuya ganancia se ajusta en conjunto con la red resistiva del potenciómetro digital.
+* Integración de cuatro etapas operacionales en un encapsulado de inserción (*through-hole*), lo cual facilitó el montaje soldado sobre la placa experimental y permitió resolver con un único componente el aislamiento de entrada, el ajuste de ganancia, el filtrado activo de reconstrucción y el desplazamiento de nivel de continua (*offset*).
+* Operación con fuente de alimentación simple (rango de 3 V a 32 V) y margen de tensión de entrada en modo común que incluye el potencial de masa (0 V), permitiendo su polarización directa a partir de los rieles de tensión disponibles en la placa de desarrollo.
 
 <p align="center">
 <img src="./imagénes componentes/lm324.png" alt="image1" width="50%">
@@ -417,7 +424,13 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
 </p>
 
 #### 2.3.6 Potenciometro digital MCP4018
+Para el control programable de la amplitud de salida se incorporó el potenciómetro digital volátil MCP4018 de *Microchip Technology* [7], de 7 bits de resolución (128 pasos discretos) e interfaz de comunicación serie I²C. Este componente se intercaló entre la salida analógica del conversor DAC MCP4725 y la etapa de amplificación operacional, actuando como un divisor resistivo controlado por firmware.
 
+La elección del integrado MCP4018 se justificó por las siguientes características técnicas:
+
+* Reutilización del bus I²C del sistema, dado que opera como dispositivo esclavo con dirección fija compatible con las mismas líneas de datos y reloj (SDA y SCL) empleadas por el DAC MCP4725 en modo *Fast Mode* (hasta 400 kHz), sin requerir pines adicionales del microcontrolador.
+* Preservación de la resolución efectiva de conversión, ya que al regular la atenuación analógica mediante el cursor (*wiper*) del potenciómetro digital antes de la etapa de salida, el DAC puede trabajar cercano a su excursión máxima de 12 bits incluso cuando se seleccionan amplitudes reducidas.
+* Compatibilidad eléctrica con el dominio lógico de 3,3 V de la placa NUCLEO-F103RB, admitiendo tensiones de alimentación entre 2,7 V y 5,5 V y permitiendo actualizar el valor resistivo mediante tramas I²C de un único byte de datos.
 
 
 #### 2.3.7 Entorno de desarrollo y herramientas de modelado
@@ -522,6 +535,11 @@ Referencias de microcontrolador y componentes:
 [4] STMicroelectronics, *MB1136 - Electrical Schematic - STM32 Nucleo-64 boards*.  
 
 [5] STMicroelectronics, *STM32F103RB Datasheet*
+
+[6] Texas Instruments, *LM324x Quadruple Operational Amplifiers Datasheet*.
+
+[7] Microchip Technology, *MCP4017/18/19: 7-Bit Single I2C Digital POT with Volatile Memory in SC70/SOT-23 Datasheet*.
+
 
 Referencias internas del repositorio:
 - `README.md`
