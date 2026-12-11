@@ -284,7 +284,7 @@ Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F1
 
 #### 2.3.2 Conversor digital-analógico externo (DAC)
 
-Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [6] de la Figura 2.1, comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
+Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [6] de la Figura 2.2, comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
 
 La selección del integrado MCP4725 frente a otras alternativas de conversión se fundamentó en los siguientes criterios técnicos:
 
@@ -294,7 +294,7 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 * Disponibilidad comercial en módulos compactos con salida de tensión *rail-to-rail* y memoria EEPROM integrada, lo que facilitó tanto su montaje soldado como la fijación de un valor inicial conocido tras el encendido.
 
 <p align="center">
-<img src=" " alt="image1" width="50%">
+<img src="./imagénes componentes/DAC.png" alt="image1" width="50%">
   
 </p>
 
@@ -307,7 +307,7 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 Para la interfaz visual local se empleó un módulo de pantalla OLED monocromática basada en el controlador SSD1306 de la Figura 2.3, conectada al microcontrolador mediante bus I²C o SPI. Esta tecnología fue seleccionada frente a los visualizadores alfanuméricos LCD tradicionales debido a su capacidad de direccionamiento a nivel de píxel, lo que permitió trazar gráficamente el perfil teórico de la forma de onda seleccionada junto con sus parámetros numéricos y menús de navegación, manteniendo un bajo consumo energético y una alta relación de contraste.
 
 <p align="center">
-<img src=" " alt="image1" width="50%">
+<img src="./imagénes componentes/oled.png" alt="image1" width="50%">
   
 </p>
 
@@ -321,7 +321,7 @@ Para la interfaz visual local se empleó un módulo de pantalla OLED monocromát
 La conectividad inalámbrica se implementó mediante el módulo transceptor HM-10, basado en el estándar *Bluetooth Low Energy* (BLE 4.0) de la Figura 2.4. El módulo opera como un puente serie transparente conectado a uno de los periféricos USART del microcontrolador a través de las líneas TX y RX, permitiendo el intercambio bidireccional de tramas de control y telemetría con una aplicación externa sin requerir la implementación de pilas de protocolo complejas dentro del microcontrolador.
 
 <p align="center">
-<img src=" " alt="image1" width="50%">
+<img src="./imagénes componentes/hm10.png" alt="image1" width="50%">
   
 </p>
 
@@ -340,27 +340,37 @@ El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utili
 En este capítulo se presenta la arquitectura del sistema, detallando la integración de los módulos de hardware y la organización del firmware desarrollado para la STM32 NUCLEO-F103RB. Se describen las interfaces utilizadas, el comportamiento del sistema y las decisiones de diseño adoptadas durante su implementación.
 
 ### 3.1 Arquitectura de Hardware
+Se presenta el diagrama en bloques del sistema y se describen las conexiones entre el microcontrolador, las entradas analógicas, el DAC externo, la pantalla OLED, el módulo Bluetooth y la memoria no volátil.
 
+[A COMPLETAR: diagrama en bloques y tabla de asignación de pines del microcontrolador]
 
 ### 3.2 Diseño de Firmware (Máquinas de estado)
+Se describe la arquitectura modular adoptada para el firmware, las tareas implementadas y los mecanismos utilizados para gestionar eventos, periféricos y temporizaciones.
 
+[A COMPLETAR: diagrama de tareas, descripción del super-loop, SysTick e interfaces entre módulos.]
 
 ### 3.3 Esquema eléctrico y vistas de cableado
 A continuación se presenta el conexionado final de los componentes.
 
-Esquema Eléctrico: [ A COMPLETAR: Pegar captura del esquema eléctrico]
+Esquema Eléctrico: [A COMPLETAR: Pegar captura del esquema eléctrico]
 
-Vista de Cableado (Prototipo Físico): [COMPLETAR: Pegar foto del conexionado final de la placa acá]
+Vista de Cableado (Prototipo Físico): [A COMPLETAR: Pegar foto del conexionado final de la placa acá]
 
 ### 3.4 Aplicación web
+Se describe la interfaz utilizada para establecer comunicación con el generador y transmitir comandos de configuración mediante Bluetooth. El cuál se implementará usando App Inventor MIT. 
+
+[A COMPLETAR: capturas de la aplicación, protocolo de comandos y descripción de su funcionamiento.]
 
 ---
 
 ## Capítulo 4: Ensayos y resultados
+En este capítulo se documentan los procedimientos de verificación del sistema y los resultados experimentales obtenidos. Se evalúa el cumplimiento de los requisitos establecidos, el comportamiento de los módulos implementados y las principales limitaciones observadas.
 
 ### 4.1 Pruebas funcionales de Hardware
+[A COMPLETAR: pruebas de alimentación, entradas analógicas, DAC, pantalla OLED, memoria externa y comunicación Bluetooth.]
 
 ### 4.2 Pruebas funcionales de Firmware
+[A COMPLETAR: pruebas de máquinas de estados, procesamiento de eventos, generación de señales y gestión de comandos.]
 
 ### 4.3 Pruebas de integración
 En esta sección se detalla la prueba de integración final, validando el correcto funcionamiento en conjunto de todos los módulos del firmware y periféricos del hardware según los casos de uso definidos (Riego completo, Riego parcial, y Modo de configuración).
@@ -368,31 +378,58 @@ En esta sección se detalla la prueba de integración final, validando el correc
 Link al Video: [A COMPLETAR: enlace al video de demostración acá]
 
 ### 4.4 Medición y análisis de consumo
+[A COMPLETAR: mediciones de consumo en líneas de 3,3 V y 5 V, en funcionamiento normal y bajo consumo, junto con metodología e instrumental.]
 
 ### 4.5 Análisis de uso de memoria
+[A COMPLETAR: capturas de Console y Build Analyzer, tamaños de las secciones text, data y bss, utilización de RAM y Flash en bytes y porcentajes.]
 
 ### 4.6 Medición y análisis de WCET por tarea
+[A COMPLETAR: método de medición, tiempos de ejecución en el peor caso y verificación del límite temporal del super-loop.]
+
+### 4.7 Factor de utilización de CPU
+
+[A COMPLETAR: cálculo del factor de uso U a partir de los tiempos de ejecución y períodos de las tareas.]
+
+### 4.8 Verificación del cumplimiento de requisitos
+
+[A COMPLETAR: tabla de requisitos finales con estado de cumplimiento, evidencia experimental y observaciones.]
 
 ---
 
 ## Capítulo 5: Conclusiones
+En este capítulo se presenta una evaluación general de los resultados alcanzados durante el desarrollo del generador de funciones, considerando el cumplimiento de los objetivos iniciales, las dificultades técnicas y las posibles mejoras.
+
 ### 5.1 Resultados obtenidos
+
+[A COMPLETAR: síntesis de funcionalidades implementadas, resultados de ensayos y requisitos cumplidos.]
+
 ### 5.2 Próximos pasos 
+
+[A COMPLETAR: limitaciones observadas, decisiones que afectaron el alcance y propuestas de desarrollo futuro.]
+
 ---
 
 ## Capítulo 6: Uso de herramientas de inteligencia artificial
+Durante el desarrollo del trabajo se utilizaron herramientas de inteligencia artificial como apoyo en determinadas actividades de análisis, documentación y resolución de consultas técnicas.
+En esta sección se detallarán las herramientas empleadas, las tareas en las que se utilizaron y los procedimientos adoptados para revisar y verificar sus resultados.
+
 [A Completar: explicar el uso de la IA en el proyecto]
 
 ---
 ## Capítulo 7: Bibliografía y referencias 
 
 Referencias de generador de funciones comerciales:
+
 [1] "Generar una señal: Tipos de generadores de funciones, consideraciones de DAC y otra terminología común" `https://www.ni.com/es/shop/electronic-test-instrumentation/waveform-generators/generating-signals-function-generators.html?srsltid=AY6E961EaaeqzmSMrqbp33DcDCO3B76ryUTdrFVgJIsvkGOME_t6H-l0`
+
 [2] "Generador de Funciones Explicado: Cómo Funciona, Formas de Onda, Usos y Cómo Elegir" `https://www.ic-components.es/blog/Function-Generator-Explained-How-It-Works,Waveforms,Uses,and-How-to-Choose.jsp`
 
 Referencias de microcontrolador y componentes:
-[3] STMicroelectronics, *UM1724 - STM32 Nucleo-64 boards user manual*.  
+
+[3] STMicroelectronics, *UM1724 - STM32 Nucleo-64 boards user manual*. 
+
 [4] STMicroelectronics, *MB1136 - Electrical Schematic - STM32 Nucleo-64 boards*.  
+
 [5] STMicroelectronics, *STM32F103RB Datasheet*
 
 Referencias internas del repositorio:
