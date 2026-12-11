@@ -44,7 +44,10 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 
 | Revisión | Cambios realizados | Fecha |
 | :---: | --- | :---: |
-| 1.0 | Entrega N°1 | 11/12/2026 |
+| 1.0 | Versión esqueleto | 11/12/2026 |
+| 1._ | Entrega N°1 | N/A |
+| 1._ | Entrega N°2 | N/A |
+| 1._ | Entrega FINAL | N/A |
 
 
 <em>Tabla 0.1 — Registro de versiones del documento.</em><br><br>
@@ -77,15 +80,11 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 ### 1.1 Análisis de necesidad y objetivo
 Un generador de funciones es un instrumento electrónico capaz de producir señales eléctricas con formas de onda y parámetros controlados. Es utilizado para estimular circuitos electrónicos y analizar su comportamiento ante distintas condiciones de entrada. 
 
-Aunque existen instrumentos comerciales que cumplen estas funciones, el desarrollo de un prototipo propio permite estudiar e integrar los principios de generación digital de señales, adquisición analógica y control mediante sistemas embebidos. 
+El objetivo de este trabajo fue abordar el diseño y desarrollo de un prototipo de generador de funciones utilizando la placa NUCLEO-F103RB como unidad de procesamiento y control. Aunque existen instrumentos comerciales que cumplen estas funciones, el desarrollo de un prototipo propio permite estudiar e integrar los principios de generación digital de señales, adquisición analógica y control mediante sistemas embebidos. 
 
-El objetivo de este trabajo fue abordar el diseño y desarrollo de un prototipo de generador de funciones utilizando la placa NUCLEO-F103RB como unidad de procesamiento y control. 
+La propuesta contempló tres formas de onda convencionales: senoidal, cuadrada y triangular, además de un conjunto de señales especiales como exponenciales periódicas, pulsos, sumas de senoidales, ruido gaussiano y senoidales rectificadas. También permitir la configuración de los parámetros considerados fueron la frecuencia, la amplitud, el ciclo de trabajo (*duty-cycle*) en las señales que corresponda, y el nivel de continua (*offset*).  
 
-La propuesta contempló tres formas de onda convencionales: senoidal, cuadrada y triangular, además de un conjunto de señales especiales como exponenciales periódicas, pulsos, sumas de senoidales, ruido gaussiano y senoidales rectificadas. 
-
-También permitir la configuración de los parámetros considerados para la configuración fueron la frecuencia, la amplitud, el ciclo de trabajo (*duty-cycle*) en las señales que corresponda, y el nivel de continua (*offset*). 
-
-Se planteó la configuración local mediante potenciómetros y pulsadores, acompañada por una interfaz visual con una pantalla OLED para la visualización de información y un módulo Bluetooth para la configuración remota del prototipo. 
+Se planteó la configuración local mediante potenciómetros y pulsadores, acompañada por una interfaz visual con una pantalla OLED para la visualización de información de la onda y un módulo Bluetooth para la configuración remota. 
 
 ### 1.2 Funcionamiento de generador de funciones
 Los generadores comerciales permiten seleccionar distintas formas de onda que generalmente son: senoidales, cuadradas, triangulares, rampas y pulsos. Además, ofrecen controles para modificar parámetros como la frecuencia, la amplitud y el nivel de continua (*offset*). En las señales de pulsos también es posible ajustar el ciclo de trabajo (*duty cycle*) [2].
@@ -124,7 +123,9 @@ La calidad de la señal producida depende tanto del método de generación como 
 
 En un generador digital, lo más importante en la resolución es el DAC, el cuál determina la cantidad de niveles discretos de tensión disponibles. Para un conversor ideal de (N) bits, el número de niveles posibles es:
 
-´[L=2N]´
+$$ L=2N $$
+
+$$ U = \sum_{i=1}^{n} \frac{C_i}{T_i} $$
 
 Con una mayor resolución se puede  representar variaciones de tensión más pequeñas dentro de un mismo rango de salida [1].
 
