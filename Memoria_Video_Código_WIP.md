@@ -56,22 +56,54 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 
 - [Capítulo 1: Introducción general](#capítulo-1-introducción-general)
   - [1.1 Análisis de necesidad y objetivo](#11-análisis-de-necesidad-y-objetivo)
-  - [1.2 Prototipo a desarrollar y alcance](#12-Prototipo-a-desarrollado-y-alcance)
+  - [1.2 Funncionamiento de un generador de funciones](#12-funcionamiento-de-un-generador-de-funciones)
+      - [1.2.1 Principio de funcionamiento](#121-principio-de-funcionamiento)
+      - [1.2.2 Configuración de las señales](#122-configuración-de-las-señales)
+      - [1.2.3 Características y limitaciones de los generadores comerciales](#123-características-y-limitaciones-de-los-generadores-comerciales)
+  - [1.3 Hardware obligatorio y adicional](#13-hardware-obligatorio-y-adicional)
+  - [1.4 Programación obligatoria y adicional](#14-programación-obligatoria-y-adicional)
+
+
+
 - [Capítulo 2: Información especifica](#capítulo-2-introducción-específica)
   - [2.1 Requisitos del sistema](#21-requisitos-del-sistema)
   - [2.2 Casos de uso](#22-casos-de-uso)
+    - [2.2.1 Configuración manual y generación de onda](#221-configuración-manual-y-generación-de-onda)
+    - [2.2.2 Navegación de menú y visualización en pantalla OLED](#222-navegación-de-menú-y-visualización-en-pantalla-oled)
+    - [2.2.3 Control remoto y telemetría vía Bluetooth](#223-control-remoto-y-telemetría-vía-bluetooth)
+    - [2.2.4 Almacenamiento y recuperación de configuración](#224-almacenamiento-y-recuperación-de-configuración)
   - [2.3 Descripción de módulos y tecnologías utilizadas](#23-descripción-de-módulos-y-tecnologías-utilizadas)
+    - [2.3.1 Placa de desarrollo NUCLEO-F103RB](#231-placa-de-desarrollo-nuleo---f103rb)
+    - [2.3.2 Conversor digital-analógico externo (DAC)](#232-conversor-digital---analógico-externo-(dac))
+    - [2.3.3 Pantalla gráfica OLED](#233-pantalla-gráfica-oled)
+    - [2.3.4 Módulo Bluetooth HM-10](#234-módulo-bluetooth-hm---10)
+    - [2.3.5 Amplificador operacional LM324N](#235-amplificador-operacional-lm324n)
+    - [2.3.6 Entorno de desarrollo y herramientas de modelado](#236-entorno-de-desarrollo-y-herramientas-de-modelado)
+      
 - [Capítulo 3: Diseño e implementación](#capítulo-3-diseño-e-implementación)
   - [3.1 Arquitectura de Hardware](#31-arquitectura-de-hardware)
   - [3.2 Diseño de Firmware (Máquinas de Estado)](#32-diseño-de-firmware-máquinas-de-estado)
   - [3.3 Esquema Eléctrico y Vistas de Cableado](#33-esquema-eléctrico-y-vistas-de-cableado)
   - [3.4 Aplicación Web](#34-aplicación-web)
+    
 - [Capítulo 4: Ensayos y resultados](#capítulo-4-ensayos-y-resultados)
-  - [4.1 Pruebas de integración Hardware-Software](#41-pruebas-de-integración-hardware-software)
-  - [4.2 Pruebas de campo simuladas](#42-pruebas-de-campo-simuladas)
+  - [4.1 Pruebas funcionales de Hardware](#41-pruebas-funcionales-de-hardware)
+  - [4.2 Pruebas funcionales de Firmware](#42-pruebas-funcionales-de-firmware)
+  - [4.3 Pruebas de integración](#43-pruebas-de-integración)
+  - [4.4 Medición y análisis de consumo](#44-medición-y-análisis-de-consumo)
+  - [4.5 Análisis de uso de memoria](#45-análisis-de-uso-de-memoria)
+  - [4.6 Medición y análisis de WCET por tarea](#46-medición-y-análisis-de-wcet-por-tarea)
+  - [4.7 Factor de utilización de CPU](#47-factor-de-utilización-de-cpu)
+  - [4.8 Verificación del cumplimiento de requisitos](#48-verificación-del-cumplimiento-de-requisitos)
+    
 - [Capítulo 5: Conclusiones](#capítulo-5-conclusiones)
+  - [5.1 Resultados obtenidos](#51-resultados-obtenidos)
+  - [5.2 Próximos pasos](#52-próximos-pasos)
+  - 
 - [Capítulo 6: Uso de herramientas de inteligencia artificial](#capítulo-6-uso-de-herramientas-de-inteligencia-artificial)
 - [Capítulo 7: Bibliografía y referencias](#capítulo-7-bibliografía-y-referencias)
+
+
 
 ---
 
