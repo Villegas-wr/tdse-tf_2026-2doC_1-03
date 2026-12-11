@@ -329,7 +329,16 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
   <em>Figura 2.4: Módulo Bluetooth HM-10 </em>
 </p>
 
-#### 2.3.5. Operacional 
+#### 2.3.5. Operacional LM324
+
+<p align="center">
+<img src="./imagénes componentes/lm324.png" alt="image1" width="50%">
+  
+</p>
+
+<p align="center">
+  <em>Figura 2.5: Operacional LM324 </em>
+</p>
 
 #### 2.3.6 Entorno de desarrollo y herramientas de modelado
 
