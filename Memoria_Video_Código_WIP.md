@@ -134,21 +134,8 @@ Asimismo, debe considerarse la impedancia de salida del instrumento y la carga c
 Finalmente, algunos generadores incorporan la capacidad de producir formas de onda definidas por el usuario, que permiten almacenar y reproducir señales personalizadas.
 
 
-### 1.3 Alcance y limitaciones
-Las principales limitaciones técnicas del prototipo se encuentran:
-
-- Rango de frecuencias: [A Completar: según el DAC definitivo y canal de comunicación que implemente]
-
-- Resolución y precisión: [A Completar: según el DAC definitivo y canal de comunicación que implemente]
-
-- Amplitud y Offset: [A Completar: según la alimentación del DAC definitivo (sin operacional)]
-  
-- Capacidad de carga: [A Completar: según el DAC definitivo]
-
-- Visualización: [A Completar: según el OLED definitivo]
-
-- Almacenamiento: [A Completar: según Memoria definitiva]
-
+### 1.3 Hardware obligatorio y adicional 
+### 1.4 Programación obligatoria y adicinal
 ---
 
 ## Capítulo 2: Introducción específica
@@ -288,7 +275,7 @@ En esta sección se describen los componentes de hardware externos, protocolos y
 Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3] de la Figura 2.1, equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
 
 <p align="center">
-  <img src=" " alt="image1" width="50%">
+  <img src="./imagénes componentes/nucleo-f030r8.png" alt="image1" width="50%">
 </p>
 
 <p align="center">
@@ -350,14 +337,13 @@ El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utili
 ---
 
 ## Capítulo 3: Diseño e implementación
+En este capítulo se presenta la arquitectura del sistema, detallando la integración de los módulos de hardware y la organización del firmware desarrollado para la STM32 NUCLEO-F103RB. Se describen las interfaces utilizadas, el comportamiento del sistema y las decisiones de diseño adoptadas durante su implementación.
 
 ### 3.1 Arquitectura de Hardware
 
-#### 3.1.1 Hardware obligatorio y adicional
 
 ### 3.2 Diseño de Firmware (Máquinas de estado)
 
-#### 3.2.1 Programación obligatoria y adicional
 
 ### 3.3 Esquema eléctrico y vistas de cableado
 A continuación se presenta el conexionado final de los componentes.
