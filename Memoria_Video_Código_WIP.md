@@ -285,10 +285,10 @@ En esta sección se describen los componentes de hardware externos, protocolos y
 
 #### 2.3.1 Placa de desarrollo NUCLEO-F103RB
 
-Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3], equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
+Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3] de la Figura 2.1, equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
 
 <p align="center">
-  <img src="./img/nucleo-f103rb.png" alt="image1" width="50%">
+  <img src=" " alt="image1" width="50%">
 </p>
 
 <p align="center">
@@ -297,7 +297,7 @@ Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F1
 
 #### 2.3.2 Conversor digital-analógico externo (DAC)
 
-Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [6], comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
+Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [6] de la Figura 2.1, comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
 
 La selección del integrado MCP4725 frente a otras alternativas de conversión se fundamentó en los siguientes criterios técnicos:
 
@@ -307,7 +307,8 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 * Disponibilidad comercial en módulos compactos con salida de tensión *rail-to-rail* y memoria EEPROM integrada, lo que facilitó tanto su montaje soldado como la fijación de un valor inicial conocido tras el encendido.
 
 <p align="center">
-<img width="1280" height="669" alt="image" src="https://github.com/user-attachments/assets/49e16299-a5bc-45f3-acb4-9db7139de74f" />
+<img src=" " alt="image1" width="50%">
+  
 </p>
 
 <p align="center">
@@ -316,11 +317,30 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 
 #### 2.3.3 Pantalla gráfica OLED
 
-Para la interfaz visual local se empleó un módulo de pantalla OLED monocromática basada en el controlador SSD1306, conectada al microcontrolador mediante bus I²C o SPI. Esta tecnología fue seleccionada frente a los visualizadores alfanuméricos LCD tradicionales debido a su capacidad de direccionamiento a nivel de píxel, lo que permitió trazar gráficamente el perfil teórico de la forma de onda seleccionada junto con sus parámetros numéricos y menús de navegación, manteniendo un bajo consumo energético y una alta relación de contraste.
+Para la interfaz visual local se empleó un módulo de pantalla OLED monocromática basada en el controlador SSD1306 de la Figura 2.3, conectada al microcontrolador mediante bus I²C o SPI. Esta tecnología fue seleccionada frente a los visualizadores alfanuméricos LCD tradicionales debido a su capacidad de direccionamiento a nivel de píxel, lo que permitió trazar gráficamente el perfil teórico de la forma de onda seleccionada junto con sus parámetros numéricos y menús de navegación, manteniendo un bajo consumo energético y una alta relación de contraste.
+
+<p align="center">
+<img src=" " alt="image1" width="50%">
+  
+</p>
+
+<p align="center">
+  <em>Figura 2.3: OLED SSD1306 </em>
+</p>
+
 
 #### 2.3.4 Módulo Bluetooth HM-10
 
-La conectividad inalámbrica se implementó mediante el módulo transceptor HM-10, basado en el estándar *Bluetooth Low Energy* (BLE 4.0). El módulo opera como un puente serie transparente conectado a uno de los periféricos USART del microcontrolador a través de las líneas TX y RX, permitiendo el intercambio bidireccional de tramas de control y telemetría con una aplicación externa sin requerir la implementación de pilas de protocolo complejas dentro del microcontrolador.
+La conectividad inalámbrica se implementó mediante el módulo transceptor HM-10, basado en el estándar *Bluetooth Low Energy* (BLE 4.0) de la Figura 2.4. El módulo opera como un puente serie transparente conectado a uno de los periféricos USART del microcontrolador a través de las líneas TX y RX, permitiendo el intercambio bidireccional de tramas de control y telemetría con una aplicación externa sin requerir la implementación de pilas de protocolo complejas dentro del microcontrolador.
+
+<p align="center">
+<img src=" " alt="image1" width="50%">
+  
+</p>
+
+<p align="center">
+  <em>Figura 2.4: Módulo Bluetooth HM-10 </em>
+</p>
 
 #### 2.3.5 Entorno de desarrollo y herramientas de modelado
 
