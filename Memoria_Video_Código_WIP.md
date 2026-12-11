@@ -135,7 +135,49 @@ Finalmente, algunos generadores incorporan la capacidad de producir formas de on
 
 
 ### 1.3 Hardware obligatorio y adicional 
+
+El sistema se basa en la placa de desarrollo STM32 NUCLEO-F103RB y en un conjunto de periféricos destinados a la configuración, generación y visualización de señales eléctricas.
+
+Hardware obligatorio:
+
+- Placa de desarrollo: STM32 NUCLEO-F103RB (ARM Cortex-M3).
+- Entradas analógicas: potenciómetros conectados a canales ADC para configurar los parámetros de la señal.
+- Indicadores: LEDs para señalización de estados de funcionamiento y buzzer para advertencias sonoras.
+- Comunicación inalámbrica: módulo Bluetooth HM-10 conectado mediante UART, destinado al intercambio de comandos con un dispositivo externo.
+- Almacenamiento no volátil: memoria externa o Flash interna para conservar información del sistema.
+- Pantalla OLED: módulo gráfico basado en el controlador SSD1306 para visualizar los parámetros configurados y una representación teórica de la forma de onda seleccionada.
+
+
+Hardware adicional:
+
+- Conversor digital-analógico (DAC): módulo MCP4725 de 12 bits, comunicado mediante I²C, para convertir las muestras digitales en niveles de tensión analógica.
+- Operacional: integrado LM324N para modificar la amplitud de la señal digital. 
+- Memoria no volátil externa: destinada al almacenamiento de señales especiales y formas de onda customizadas.
+
+
 ### 1.4 Programación obligatoria y adicinal
+El firmware del generador de funciones se desarrolla bajo la arquitectura Bare Metal Event-Triggered, con código estrictamente no bloqueante estructurado modularmente.
+
+Programación obligatoria:
+
+- Máquinas de estados finitos (FSM): administración de los distintos modos de funcionamiento, incluyendo NORMAL, SET_UP y FALLA.
+- Base de tiempos (SysTick): generación de una interrupción periódica de 1 ms para gestionar temporizaciones y eventos del sistema.
+- GPIO: configuración de entradas analógicas y salidas. 
+- ADC: adquisición de las entradas analógicas correspondientes a los potenciómetros de configuración.
+- Comunicación con periféricos: utilización de interfaces I²C, SPI y UART según los dispositivos integrados correspondientes.
+- Menú interactivo: implementación de una interfaz para la selección de modos y configuración de parámetros.
+
+Programación adicional:
+
+- Síntesis digital de señales: generación de muestras correspondientes a formas de onda convencionales y especiales mediante tablas de consulta (LUT).
+- Control del DAC externo: transmisión de muestras mediante I²C hacia el MCP4725, con una temporización compatible con la frecuencia de generación.
+- Configuración de parámetros: procesamiento de los valores adquiridos mediante ADC para establecer frecuencia, amplitud, offset y ciclo de trabajo.
+- Interfaz gráfica OLED: representación teórica de la forma de onda seleccionada y visualización de sus parámetros numéricos.
+- Protocolo de comunicación Bluetooth: recepción, interpretación y validación de comandos mediante UART, así como transmisión de respuestas hacia el dispositivo externo.
+- Gestión de memoria no volátil: almacenamiento y recuperación de configuraciones y formas de onda personalizadas.
+- Gestión de errores: identificación de condiciones de funcionamiento inválidas y activación de indicadores o alarmas según su importancia.
+- Aplicación de control remoto: interfaz externa para consultar y modificar los parámetros de generación mediante Bluetooth.
+
 ---
 
 ## Capítulo 2: Introducción específica
@@ -329,7 +371,8 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
   <em>Figura 2.4: Módulo Bluetooth HM-10 </em>
 </p>
 
-#### 2.3.5. Operacional LM324
+#### 2.3.5. Operacional LM324N
+
 
 <p align="center">
 <img src="./imagénes componentes/lm324.png" alt="image1" width="50%">
@@ -337,7 +380,7 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
 </p>
 
 <p align="center">
-  <em>Figura 2.5: Operacional LM324 </em>
+  <em>Figura 2.5: Operacional LM324N </em>
 </p>
 
 #### 2.3.6 Entorno de desarrollo y herramientas de modelado
