@@ -424,7 +424,7 @@ Su selección frente a otras alternativas analógicas se fundamentó en los sigu
 </p>
 
 #### 2.3.6 Potenciometro digital MCP4018
-Para el control programable de la amplitud de salida se incorporó el potenciómetro digital volátil MCP4018 de *Microchip Technology* [7], de 7 bits de resolución (128 pasos discretos) e interfaz de comunicación serie I²C. Este componente se intercaló entre la salida analógica del conversor DAC MCP4725 y la etapa de amplificación operacional, actuando como un divisor resistivo controlado por firmware.
+Para el control programable de la amplitud de salida se incorporó el potenciómetro digital volátil MCP4018 de *Microchip Technology* [7] que muestra la Figura 2.6, de 7 bits de resolución (128 pasos discretos) e interfaz de comunicación serie I²C. Este componente se intercaló entre la salida analógica del conversor DAC MCP4725 y la etapa de amplificación operacional, actuando como un divisor resistivo controlado por firmware.
 
 La elección del integrado MCP4018 se justificó por las siguientes características técnicas:
 
@@ -432,6 +432,14 @@ La elección del integrado MCP4018 se justificó por las siguientes característ
 * Preservación de la resolución efectiva de conversión, ya que al regular la atenuación analógica mediante el cursor (*wiper*) del potenciómetro digital antes de la etapa de salida, el DAC puede trabajar cercano a su excursión máxima de 12 bits incluso cuando se seleccionan amplitudes reducidas.
 * Compatibilidad eléctrica con el dominio lógico de 3,3 V de la placa NUCLEO-F103RB, admitiendo tensiones de alimentación entre 2,7 V y 5,5 V y permitiendo actualizar el valor resistivo mediante tramas I²C de un único byte de datos.
 
+<p align="center">
+<img src="./imagénes componentes/MCP4018.png" alt="image1" width="50%">
+  
+</p>
+
+<p align="center">
+  <em>Figura 2.6: Operacional LM324N </em>
+</p>
 
 #### 2.3.7 Entorno de desarrollo y herramientas de modelado
 
