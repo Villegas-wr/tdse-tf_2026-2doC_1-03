@@ -101,7 +101,6 @@ static const char *p_wave_names[WAVE_QTY] = {
 	"WAVE_TRIANGLE",
 	"WAVE_EXPONENTIAL",
 	"WAVE_PULSE",
-	"WAVE_MULTI_SINE",
 	"WAVE_GAUSSIAN_NOISE",
 	"WAVE_HALF_RECT_SINE",
 	"WAVE_FULL_RECT_SINE"
@@ -286,16 +285,6 @@ uint16_t signal_gen_next_sample(signal_gen_t *p_gen)
 		case WAVE_PULSE:
 			sample_q15 = (p_gen->duty_threshold > idx) ? SIG_GEN_Q15_MAX : SIG_GEN_Q15_MIN;
 			break;
-
-		case WAVE_MULTI_SINE:
-		{
-			int32_t h1 = lut_sine[idx];
-			int32_t h2 = lut_sine[(uint8_t)(idx * 2U)] >> 1;
-			int32_t h3 = lut_sine[(uint8_t)(idx * 3U)] / 3;
-
-			sample_q15 = ((h1 + h2 + h3) * 21000) >> 15;
-			break;
-		}
 
 		case WAVE_GAUSSIAN_NOISE:
 			sample_q15 = signal_gen_gaussian_q15(&p_gen->prng_state);
