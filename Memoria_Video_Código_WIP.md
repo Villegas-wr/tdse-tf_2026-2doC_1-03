@@ -17,7 +17,6 @@ Generador de funciones
 
 *Docente:* Cruz, Juan Manuel  
 *Tutor:* Lutenberg, Ariel  
-*Fecha:* 11/12/2026
 *Cuatrimestre de cursada:* 2do cuatrimestre 2026  
 *Curso-Grupo:* 1-03
 
@@ -35,9 +34,8 @@ Universidad de Buenos Aires | Facultad de Ingeniería
 # Resumen 
 En el presente trabajo se presenta el desarrollo de un generador de funciones basado en la placa NUCLEO-F103RB, programada en lenguaje C, orientado a producir señales de prueba para el análisis del comportamiento de circuitos electrónicos. 
 
-El sistema contempla la generación de señales periódicas convencionales, como senoidales, cuadradas y triangulares, así como formas de onda especiales. Se permite configurar los parámetros de las señales: frecuencia, amplitud, *duty-cycle* y *offset*, mediante controles locales.
+El sistema contempla la generación de señales periódicas convencionales, como senoidales, cuadradas y triangulares, así como formas de onda especiales. Se permite configurar los parámetros de las señales: frecuencia, amplitud, *duty-cycle* y *offset*, mediante controles locales y dispositivos externos con Bluetooth.
 
-La arquitectura propuesta incorpora un DAC (Digital-to-Analog Converter, Conversor Digital-Analógico) externo para la generación de señales, una pantalla OLED para visualización de información y un módulo Bluetooth HM-10 para la comunicación con un dispositivo externo. Además, se contempla el uso de memoria no volátil destinada al almacenamiento de formas de onda especiales o customizadas por el usuario. 
 
 # Registro de Versiones
 *Historial de revisiones del documento.*
