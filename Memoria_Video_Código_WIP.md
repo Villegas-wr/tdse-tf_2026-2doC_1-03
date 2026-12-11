@@ -78,7 +78,8 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
     - [2.3.3 Pantalla gráfica OLED](#233-pantalla-gráfica-oled)
     - [2.3.4 Módulo Bluetooth HM-10](#234-módulo-bluetooth-hm---10)
     - [2.3.5 Amplificador operacional LM324N](#235-amplificador-operacional-lm324n)
-    - [2.3.6 Entorno de desarrollo y herramientas de modelado](#236-entorno-de-desarrollo-y-herramientas-de-modelado)
+    - [2.3.6 Potenciometro digital MCP4018](#236-potenciometro-digital-mcp4018)
+    - [2.3.7 Entorno de desarrollo y herramientas de modelado](#237-entorno-de-desarrollo-y-herramientas-de-modelado)
       
 - [Capítulo 3: Diseño e implementación](#capítulo-3-diseño-e-implementación)
   - [3.1 Arquitectura de Hardware](#31-arquitectura-de-hardware)
@@ -99,7 +100,7 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 - [Capítulo 5: Conclusiones](#capítulo-5-conclusiones)
   - [5.1 Resultados obtenidos](#51-resultados-obtenidos)
   - [5.2 Próximos pasos](#52-próximos-pasos)
-  - 
+    
 - [Capítulo 6: Uso de herramientas de inteligencia artificial](#capítulo-6-uso-de-herramientas-de-inteligencia-artificial)
 - [Capítulo 7: Bibliografía y referencias](#capítulo-7-bibliografía-y-referencias)
 
@@ -155,7 +156,7 @@ La calidad de la señal producida depende tanto del método de generación como 
 
 En un generador digital, lo más importante en la resolución es el DAC, el cuál determina la cantidad de niveles discretos de tensión disponibles. Para un conversor ideal de (N) bits, el número de niveles posibles es:
 
-$$ L=2N $$
+$$ L=2^N $$
 
 Con una mayor resolución se puede  representar variaciones de tensión más pequeñas dentro de un mismo rango de salida [1].
 
@@ -403,7 +404,7 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
   <em>Figura 2.4: Módulo Bluetooth HM-10 </em>
 </p>
 
-#### 2.3.5. Operacional LM324N
+#### 2.3.5. Amplificador operacional LM324N
 
 
 <p align="center">
@@ -415,7 +416,11 @@ La conectividad inalámbrica se implementó mediante el módulo transceptor HM-1
   <em>Figura 2.5: Operacional LM324N </em>
 </p>
 
-#### 2.3.6 Entorno de desarrollo y herramientas de modelado
+#### 2.3.6 Potenciometro digital MCP4018
+
+
+
+#### 2.3.7 Entorno de desarrollo y herramientas de modelado
 
 El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utilizando las bibliotecas HAL (*Hardware Abstraction Layer*) para la inicialización de periféricos y el acceso a registros. Para el diseño formal y la verificación lógica de las máquinas de estado finitas del sistema se empleó la herramienta *Itemis CREATE*, a partir de la cual se estructuraron los estados, eventos y transiciones implementados en el código fuente.
 
@@ -459,7 +464,7 @@ En este capítulo se documentan los procedimientos de verificación del sistema 
 [A COMPLETAR: pruebas de máquinas de estados, procesamiento de eventos, generación de señales y gestión de comandos.]
 
 ### 4.3 Pruebas de integración
-En esta sección se detalla la prueba de integración final, validando el correcto funcionamiento en conjunto de todos los módulos del firmware y periféricos del hardware según los casos de uso definidos (Riego completo, Riego parcial, y Modo de configuración).
+En esta sección se detalla la prueba de integración final, validando el correcto funcionamiento en conjunto de todos los módulos del firmware y periféricos del hardware según los casos de uso definidos.
 
 Link al Video: [A COMPLETAR: enlace al video de demostración acá]
 
