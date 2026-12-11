@@ -285,11 +285,19 @@ En esta sección se describen los componentes de hardware externos, protocolos y
 
 #### 2.3.1 Placa de desarrollo NUCLEO-F103RB
 
-Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [4], equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [6]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
+Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3], equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
+
+<p align="center">
+  <img src="./img/nucleo-f103rb.png" alt="image1" width="50%">
+</p>
+
+<p align="center">
+  <em>Figura 2.1: Placa NUCLEO-F103RB</em>
+</p>
 
 #### 2.3.2 Conversor digital-analógico externo (DAC)
 
-Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [7], comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
+Debido a que el microcontrolador STM32F103RBT6 no dispone de un periférico DAC integrado en el chip, se incorporó el conversor digital-analógico externo MCP4725 de *Microchip Technology* [6], comunicado mediante el bus serie síncrono I²C (*Inter-Integrated Circuit*). Este dispositivo recibe las palabras digitales correspondientes a las muestras de la tabla de consulta y las convierte en niveles discretos de tensión analógica, los cuales luego atraviesan una etapa de filtrado y acondicionamiento con amplificadores operacionales para ajustar la ganancia y el nivel de continua.
 
 La selección del integrado MCP4725 frente a otras alternativas de conversión se fundamentó en los siguientes criterios técnicos:
 
@@ -297,6 +305,14 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 * Interfaz I²C de dos hilos (SDA y SCL), que reduce la cantidad de pines utilizados respecto a un bus SPI, simplifica el conexionado en la placa experimental y soporta los modos *Fast* (400 kHz) y *High-Speed* (3,4 MHz) para alcanzar tasas de actualización acordes al rango de frecuencias del prototipo.
 * Compatibilidad eléctrica directa con la placa NUCLEO-F103RB, dado que admite una tensión de alimentación de 2,7 V a 5,5 V y opera con niveles lógicos de 3,3 V sin requerir etapas adicionales de adaptación de nivel.
 * Disponibilidad comercial en módulos compactos con salida de tensión *rail-to-rail* y memoria EEPROM integrada, lo que facilitó tanto su montaje soldado como la fijación de un valor inicial conocido tras el encendido.
+
+<p align="center">
+<img width="1280" height="669" alt="image" src="https://github.com/user-attachments/assets/49e16299-a5bc-45f3-acb4-9db7139de74f" />
+</p>
+
+<p align="center">
+  <em>Figura 2.2: DAC MCP4725 </em>
+</p>
 
 #### 2.3.3 Pantalla gráfica OLED
 
