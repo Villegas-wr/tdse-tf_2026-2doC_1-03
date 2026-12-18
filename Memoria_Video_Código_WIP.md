@@ -56,7 +56,7 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
 
 - [Capítulo 1: Introducción general](#capítulo-1-introducción-general)
   - [1.1 Análisis de necesidad y objetivo](#11-análisis-de-necesidad-y-objetivo)
-  - [1.2 Funncionamiento de un generador de funciones](#12-funcionamiento-de-un-generador-de-funciones)
+  - [1.2 Funcionamiento de un generador de funciones](#12-funcionamiento-de-un-generador-de-funciones)
       - [1.2.1 Principio de funcionamiento](#121-principio-de-funcionamiento)
       - [1.2.2 Configuración de las señales](#122-configuración-de-las-señales)
       - [1.2.3 Características y limitaciones de los generadores comerciales](#123-características-y-limitaciones-de-los-generadores-comerciales)
@@ -79,7 +79,7 @@ La Tabla 0.1 resume el historial de revisiones y entregas de esta memoria.
     - [2.3.4 Módulo Bluetooth HM-10](#234-módulo-bluetooth-hm---10)
     - [2.3.5 Amplificador operacional LM324N](#235-amplificador-operacional-lm324n)
     - [2.3.6 Potenciometro digital MCP4018](#236-potenciometro-digital-mcp4018)
-    - [2.3.7 Entorno de desarrollo y herramientas de modelado](#237-entorno-de-desarrollo-y-herramientas-de-modelado)
+  - [2.4 Entorno de desarrollo y herramientas de modelado](#24-entorno-de-desarrollo-y-herramientas-de-modelado)
       
 - [Capítulo 3: Diseño e implementación](#capítulo-3-diseño-e-implementación)
   - [3.1 Arquitectura de Hardware](#31-arquitectura-de-hardware)
@@ -133,14 +133,14 @@ En los generadores digitales es habitual utilizar síntesis digital directa (DDS
 
 La señal obtenida en la salida del DAC presenta niveles de tensión discretos. Por este motivo, se utilizan etapas de filtrado y acondicionamiento analógico para atenuar componentes no deseadas, adaptar la amplitud y entregar la señal al circuito bajo ensayo.
 
-El principio general de funcionamiento de un generador digital se representa en la Figura 1.2.
+El principio general de funcionamiento de un generador digital se representa en la Figura 1.2 proveniente de la referencia [1].
 
-<img width="882" height="553" alt="image" src="https://github.com/user-attachments/assets/765d2091-c9d3-4310-a3ce-7bc914992c3f" />
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/81739ee5-11f5-4414-a59e-5a3580775918" />
 
 <em>Figura 1.2: Principio de funcionamiento de un generador digital de señales.</em><br><br>
 
 #### 1.2.2 Configuración de las señales
-Los generadores comerciales permiten modificar las características de las señales en un panel para el usuario. Siendo los principales parámetros configurables son:
+Los generadores comerciales permiten modificar las características de las señales en un panel para el usuario. Los principales parámetros configurables son:
 
 - Frecuencia: indica la cantidad de ciclos que se producen por segundo y se expresa en hertz (Hz).
 
@@ -160,7 +160,7 @@ $$ L=2^N $$
 
 Con una mayor resolución se puede  representar variaciones de tensión más pequeñas dentro de un mismo rango de salida [1].
 
-Otro parámetro importante es el ancho de banda, que se encarga de limitar las frecuencias que el instrumento puede entregar sin una atenuación significativa y afecta especialmente la reproducción de señales cuadradas y pulsos, debido a su contenido armónico [1].
+Otro parámetro importante es el ancho de banda, que limita las frecuencias que el instrumento puede entregar sin una atenuación significativa y afecta especialmente la reproducción de señales cuadradas y pulsos, debido a su contenido armónico [1].
 
 Asimismo, debe considerarse la impedancia de salida del instrumento y la carga conectada. Muchos generadores comerciales utilizan una impedancia nominal de salida de 50 Ω. Por este motivo, la tensión indicada por el equipo puede diferir de la tensión efectivamente medida cuando se conecta una carga de alta impedancia, dependiendo de la configuración del instrumento [2].
 
@@ -188,7 +188,7 @@ Hardware adicional:
 - Memoria no volátil externa: destinada al almacenamiento de señales especiales y formas de onda customizadas.
 
 
-### 1.4 Programación obligatoria y adicinal
+### 1.4 Programación obligatoria y adicional
 El firmware del generador de funciones se desarrolla bajo la arquitectura Bare Metal Event-Triggered, con código estrictamente no bloqueante estructurado modularmente.
 
 Programación obligatoria:
@@ -347,10 +347,10 @@ En esta sección se describen los componentes de hardware externos, protocolos y
 
 #### 2.3.1 Placa de desarrollo NUCLEO-F103RB
 
-Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3] de la Figura 2.1, equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
+Como núcleo de procesamiento se utilizó la placa de desarrollo STM32 NUCLEO-F103RB de *STMicroelectronics* [3] de la Figura 2.1, la cuál se trabajó durante la cursada de la materia "Taller de Sistemas Embebidos", equipada con un microcontrolador STM32F103RBT6 basado en arquitectura *ARM Cortex-M3* de 32 bits con frecuencia de reloj de hasta 72 MHz, 128 KB de memoria *Flash* y 20 KB de SRAM [5]. Su elección se fundamentó en la disponibilidad de múltiples canales ADC de 12 bits, temporizadores de propósito general y control avanzado, interfaces de comunicación SPI, I²C y USART, y compatibilidad directa con el entorno de desarrollo *STM32CubeIDE* y el depurador integrado *ST-Link*.
 
 <p align="center">
-  <img src="./imagénes componentes/nucleo-f030r8.png" alt="image1" width="50%">
+  <img src="./imagénes componentes/nucleo-f030r8.png" alt="image1" width="30%">
 </p>
 
 <p align="center">
@@ -369,7 +369,7 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 * Disponibilidad comercial en módulos compactos con salida de tensión *rail-to-rail* y memoria EEPROM integrada, lo que facilitó tanto su montaje soldado como la fijación de un valor inicial conocido tras el encendido.
 
 <p align="center">
-<img src="./imagénes componentes/DAC.png" alt="image1" width="50%">
+<img src="./imagénes componentes/DAC.png" alt="image1" width="30%">
   
 </p>
 
@@ -382,10 +382,8 @@ La selección del integrado MCP4725 frente a otras alternativas de conversión s
 Para la interfaz visual local se empleó un módulo de pantalla OLED monocromática basada en el controlador SSD1306 de la Figura 2.3, conectada al microcontrolador mediante bus I²C o SPI. Esta tecnología fue seleccionada frente a los visualizadores alfanuméricos LCD tradicionales debido a su capacidad de direccionamiento a nivel de píxel, lo que permitió trazar gráficamente el perfil teórico de la forma de onda seleccionada junto con sus parámetros numéricos y menús de navegación, manteniendo un bajo consumo energético y una alta relación de contraste.
 
 <p align="center">
-<img src="./imagénes componentes/oled.png" alt="image1" width="50%">
-  
+<img src="./imagénes componentes/oled.png" alt="image1" width="30%">
 </p>
-
 <p align="center">
   <em>Figura 2.3: OLED SSD1306 </em>
 </p>
@@ -396,10 +394,8 @@ Para la interfaz visual local se empleó un módulo de pantalla OLED monocromát
 La conectividad inalámbrica se implementó mediante el módulo transceptor HM-10, basado en el estándar *Bluetooth Low Energy* (BLE 4.0) de la Figura 2.4. El módulo opera como un puente serie transparente conectado a uno de los periféricos USART del microcontrolador a través de las líneas TX y RX, permitiendo el intercambio bidireccional de tramas de control y telemetría con una aplicación externa sin requerir la implementación de pilas de protocolo complejas dentro del microcontrolador.
 
 <p align="center">
-<img src="./imagénes componentes/hm10.png" alt="image1" width="50%">
-  
+<img src="./imagénes componentes/hm10.png" alt="image1" width="30%">
 </p>
-
 <p align="center">
   <em>Figura 2.4: Módulo Bluetooth HM-10 </em>
 </p>
@@ -415,10 +411,8 @@ Su selección frente a otras alternativas analógicas se fundamentó en los sigu
 * Operación con fuente de alimentación simple (rango de 3 V a 32 V) y margen de tensión de entrada en modo común que incluye el potencial de masa (0 V), permitiendo su polarización directa a partir de los rieles de tensión disponibles en la placa de desarrollo.
 
 <p align="center">
-<img src="./imagénes componentes/lm324.png" alt="image1" width="50%">
-  
+<img src="./imagénes componentes/lm324.png" alt="image1" width="30%">
 </p>
-
 <p align="center">
   <em>Figura 2.5: Operacional LM324N </em>
 </p>
@@ -433,15 +427,13 @@ La elección del integrado MCP4018 se justificó por las siguientes característ
 * Compatibilidad eléctrica con el dominio lógico de 3,3 V de la placa NUCLEO-F103RB, admitiendo tensiones de alimentación entre 2,7 V y 5,5 V y permitiendo actualizar el valor resistivo mediante tramas I²C de un único byte de datos.
 
 <p align="center">
-<img src="./imagénes componentes/MCP4018.png" alt="image1" width="50%">
-  
+<img src="./imagénes componentes/MCP4018.png" alt="image1" width="30%">
 </p>
-
 <p align="center">
-  <em>Figura 2.6: Operacional LM324N </em>
+  <em>Figura 2.6: Potenciometro digital MCP4018 </em>
 </p>
 
-#### 2.3.7 Entorno de desarrollo y herramientas de modelado
+### 2.4 Entorno de desarrollo y herramientas de modelado
 
 El desarrollo del firmware en lenguaje C se realizó sobre *STM32CubeIDE*, utilizando las bibliotecas HAL (*Hardware Abstraction Layer*) para la inicialización de periféricos y el acceso a registros. Para el diseño formal y la verificación lógica de las máquinas de estado finitas del sistema se empleó la herramienta *Itemis CREATE*, a partir de la cual se estructuraron los estados, eventos y transiciones implementados en el código fuente.
 
@@ -554,5 +546,3 @@ Referencias internas del repositorio:
 - `Informe_de_Avances.md`
 
 ---
-
-**Fin de la Memoria Técnica**  
