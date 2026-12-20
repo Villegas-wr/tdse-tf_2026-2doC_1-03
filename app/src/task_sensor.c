@@ -57,8 +57,14 @@
 
 /********************** internal data declaration ****************************/
 const task_sensor_cfg_t task_sensor_cfg_list[] = {
-	{ID_BTN_A,  BTN_A_PORT,  BTN_A_PIN,  BTN_A_PRESSED, DEL_BTN_MAX,
-	 EV_SYS_IDLE, EV_SYS_ACTIVE}
+	{ID_BTN_A,    BTN_A_PORT,    BTN_A_PIN,   BTN_A_PRESSED,   DEL_BTN_MAX,
+	 EV_SYS_IDLE, EV_SYS_BTN_A},
+	{ID_BTN_ENT,  BTN_ENT_PORT,  BTN_ENT_PIN, BTN_ENT_PRESSED, DEL_BTN_MAX, // Ahora tomará D10 (PB6)
+	 EV_SYS_IDLE, EV_SYS_ENTER},
+	{ID_BTN_NEX,  BTN_NEX_PORT,  BTN_NEX_PIN, BTN_NEX_PRESSED, DEL_BTN_MAX, // Ahora tomará D11 (PA7)
+	 EV_SYS_IDLE, EV_SYS_NEXT},
+	{ID_BTN_ESC,  BTN_ESC_PORT,  BTN_ESC_PIN, BTN_ESC_PRESSED, DEL_BTN_MAX, // Mantiene D12 (PA6)
+	 EV_SYS_IDLE, EV_SYS_ESCAPE}
 };
 
 task_sensor_dta_t task_sensor_dta_list[SENSOR_DTA_QTY];
@@ -70,8 +76,6 @@ void task_sensor_statechart(uint32_t index);
 const char *p_task_sensor 		= "Task Sensor (Sensor Statechart)";
 const char *p_task_sensor_ 		= "Non-Blocking Code";
 const char *p_task_sensor__ 	= "(Update by Time Code, period = 1mS)";
-
-/********************** external data declaration ****************************/
 
 /********************** external functions definition ************************/
 void task_sensor_init(void *parameters)
@@ -94,7 +98,7 @@ void task_sensor_init(void *parameters)
 		p_task_sensor_dta = &task_sensor_dta_list[index];
 
 		/* Init & Print out: Index & Task execution FSM */
-		state = ST_BTN_IDLE;
+		state = ST_BTN_UP;
 		p_task_sensor_dta->state = state;
 
 		event = EV_BTN_UP;
@@ -114,7 +118,7 @@ void task_sensor_update(void *parameters)
 
 	for (index = 0; SENSOR_DTA_QTY > index; index++)
 	{
-		/* Run Task Statechart */
+		/* Run Task Statechart para cada botón de forma individual */
 		task_sensor_statechart(index);
 	}
 }
@@ -130,41 +134,73 @@ void task_sensor_statechart(uint32_t index)
 
 	if (p_task_sensor_cfg->pressed == HAL_GPIO_ReadPin(p_task_sensor_cfg->gpio_port, p_task_sensor_cfg->pin))
 	{
-		p_task_sensor_dta->event =	EV_BTN_DOWN;
+		p_task_sensor_dta->event = EV_BTN_DOWN;
 	}
 	else
 	{
-		p_task_sensor_dta->event =	EV_BTN_UP;
+		p_task_sensor_dta->event = EV_BTN_UP;
 	}
 
 	switch (p_task_sensor_dta->state)
 	{
-		case ST_BTN_IDLE:
+		case ST_BTN_UP:
 
 			if (EV_BTN_DOWN == p_task_sensor_dta->event)
 			{
-				put_event_task_system(p_task_sensor_cfg->signal_down);
-				p_task_sensor_dta->state = ST_BTN_ACTIVE;
+				p_task_sensor_dta->tick = p_task_sensor_cfg->tick_max;
+				p_task_sensor_dta->state = ST_BTN_FALLING;
 			}
-
 			break;
 
-		case ST_BTN_ACTIVE:
+		case ST_BTN_FALLING:
+
+			p_task_sensor_dta->tick--;
+			if (DEL_BTN_MIN == p_task_sensor_dta->tick)
+			{
+				if (EV_BTN_DOWN == p_task_sensor_dta->event)
+				{
+					// Se envía el evento filtrado (antirrebote) a la cola de task_system
+					put_event_task_system(p_task_sensor_cfg->signal_down);
+					p_task_sensor_dta->state = ST_BTN_DOWN;
+				}
+				else
+				{
+					p_task_sensor_dta->state = ST_BTN_UP;
+				}
+			}
+			break;
+
+		case ST_BTN_DOWN:
 
 			if (EV_BTN_UP == p_task_sensor_dta->event)
 			{
-				put_event_task_system(p_task_sensor_cfg->signal_up);
-				p_task_sensor_dta->state = ST_BTN_IDLE;
+				p_task_sensor_dta->state = ST_BTN_RISING;
+				p_task_sensor_dta->tick = p_task_sensor_cfg->tick_max;
 			}
+			break;
 
+		case ST_BTN_RISING:
+
+			p_task_sensor_dta->tick--;
+			if (DEL_BTN_MIN == p_task_sensor_dta->tick)
+			{
+				if (EV_BTN_UP == p_task_sensor_dta->event)
+				{
+					put_event_task_system(p_task_sensor_cfg->signal_up);
+					p_task_sensor_dta->state = ST_BTN_UP;
+				}
+				else
+				{
+					p_task_sensor_dta->state = ST_BTN_DOWN;
+				}
+			}
 			break;
 
 		default:
 
 			p_task_sensor_dta->tick  = DEL_BTN_MIN;
-			p_task_sensor_dta->state = ST_BTN_IDLE;
+			p_task_sensor_dta->state = ST_BTN_UP;
 			p_task_sensor_dta->event = EV_BTN_UP;
-
 			break;
 	}
 }

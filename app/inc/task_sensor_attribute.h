@@ -41,6 +41,9 @@ extern "C" {
 #endif
 
 /********************** inclusions *******************************************/
+// Se agregan estas inclusiones para reconocer los tipos de datos de las estructuras
+#include "main.h"                  // Necesario para GPIO_TypeDef y GPIO_PinState (HAL_Driver)
+#include "task_system_attribute.h" // Necesario para task_system_ev_t
 
 /********************** macros ***********************************************/
 
@@ -50,11 +53,16 @@ typedef enum task_sensor_ev {EV_BTN_UP,
 							 EV_BTN_DOWN} task_sensor_ev_t;
 
 /* States of Task Sensor */
-typedef enum task_sensor_st {ST_BTN_IDLE,
-							 ST_BTN_ACTIVE} task_sensor_st_t;
+typedef enum task_sensor_st {ST_BTN_UP,
+							 ST_BTN_FALLING,
+							 ST_BTN_DOWN,
+						     ST_BTN_RISING} task_sensor_st_t;
 
 /* Identifier of Task Sensor */
-typedef enum task_sensor_id {ID_BTN_A} task_sensor_id_t;
+typedef enum task_sensor_id {ID_BTN_A,
+							 ID_BTN_ENT,
+							 ID_BTN_NEX,
+							 ID_BTN_ESC} task_sensor_id_t;
 
 typedef struct
 {
@@ -74,10 +82,20 @@ typedef struct
 	task_sensor_ev_t	event;
 } task_sensor_dta_t;
 
+// Definición de los posibles eventos de los botones del menú
+typedef enum
+{
+    evNone = 0,
+    evEnter,
+    evNext,
+    evEscape
+} button_event_t;
+
 /********************** external data declaration ****************************/
 extern task_sensor_dta_t task_sensor_dta_list[];
 
 /********************** external functions declaration ***********************/
+button_event_t get_button_event(void);
 
 /********************** End of CPP guard *************************************/
 #ifdef __cplusplus

@@ -66,6 +66,52 @@ extern "C" {
 /* STM32 Nucleo Boards - 64 Pins */
 #if ((BOARD == NUCLEO_F103RC) || (BOARD == NUCLEO_F401RE) || (BOARD == NUCLEO_F446RE))
 
+/* Respaldos temporales hasta que se habiliten D10, D11 y D12 en el .ioc */
+#ifndef D10_Pin
+#define D10_Pin			GPIO_PIN_6
+#define D10_GPIO_Port	GPIOB
+#endif
+
+#ifndef D11_Pin
+#define D11_Pin			GPIO_PIN_7
+#define D11_GPIO_Port	GPIOA
+#endif
+
+#ifndef D12_Pin
+#define D12_Pin			GPIO_PIN_6
+#define D12_GPIO_Port	GPIOA
+#endif
+
+#ifndef D4_Pin
+#define D4_Pin			GPIO_PIN_5
+#define D4_GPIO_Port	GPIOB
+#endif
+
+#ifndef D5_Pin
+#define D5_Pin			GPIO_PIN_4
+#define D5_GPIO_Port	GPIOB
+#endif
+
+#ifndef D6_Pin
+#define D6_Pin			GPIO_PIN_10
+#define D6_GPIO_Port	GPIOB
+#endif
+
+#ifndef D7_Pin
+#define D7_Pin			GPIO_PIN_8
+#define D7_GPIO_Port	GPIOA
+#endif
+
+#ifndef D8_Pin
+#define D8_Pin			GPIO_PIN_9
+#define D8_GPIO_Port	GPIOA
+#endif
+
+#ifndef D9_Pin
+#define D9_Pin			GPIO_PIN_7
+#define D9_GPIO_Port	GPIOC
+#endif
+
 #define BTN_A_PIN		B1_Pin
 #define BTN_A_PORT		B1_GPIO_Port
 #define BTN_A_PRESSED	GPIO_PIN_RESET
@@ -73,6 +119,21 @@ extern "C" {
 
 #define BTN_PRESSED		BTN_A_PRESSED
 #define BTN_HOVER		BTN_A_HOVER
+
+#define BTN_ENT_PIN		D10_Pin
+#define BTN_ENT_PORT	D10_GPIO_Port
+#define BTN_ENT_PRESSED	GPIO_PIN_RESET
+#define BTN_ENT_HOVER	GPIO_PIN_SET
+
+#define BTN_NEX_PIN		D11_Pin
+#define BTN_NEX_PORT	D11_GPIO_Port
+#define BTN_NEX_PRESSED	GPIO_PIN_RESET
+#define BTN_NEX_HOVER	GPIO_PIN_SET
+
+#define BTN_ESC_PIN		D12_Pin
+#define BTN_ESC_PORT	D12_GPIO_Port
+#define BTN_ESC_PRESSED	GPIO_PIN_RESET
+#define BTN_ESC_HOVER	GPIO_PIN_SET
 
 #define LED_A_PIN		LD2_Pin
 #define LED_A_PORT		LD2_GPIO_Port
